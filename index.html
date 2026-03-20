@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Game ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* 💖 BACKGROUND GIF */
+    background-image: url("https://wallpapercave.com/uwp/uwp4662949.gif");
+    background-size: 100% auto; /* fit width */
+    background-repeat: repeat-y; /* repeat vertically */
+    background-position: top center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  #game {
+    max-width: 90%;
+    width: 400px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9); /* semi-transparent */
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    backdrop-filter: blur(6px);
+  }
+
+  h2 {
+    font-size: 18px;
+    margin: 15px 0;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    background: #ff4d88;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+
+  #startOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    font-size: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="startOverlay" onclick="startMusic()">
+  Tap to start 💖
+</div>
+
+<div id="app">
+  <div id="game">
+    <h2 id="text">Welcome Tinny Mitten 🎀<br>Ready to play our love game?</h2>
+    <div id="choices">
+      <button onclick="next('start')">Start ❤️</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function startMusic() {
+  const audio = document.getElementById("music");
+  audio.play();
+  document.getElementById("startOverlay").style.display = "none";
+}
+
+function next(step) {
+  let text = document.getElementById("text");
+  let choices = document.getElementById("choices");
+
+  if(step === "start") {
+    text.innerHTML = "When did you realize I'm kinda special? 😏";
+    choices.innerHTML = `
+      <button onclick="next('beginning')">From the beginning ❤️</button>
+      <button onclick="next('late')">Took me some time 😅</button>
+    `;
+  }
+
+  else if(step === "beginning") {
+    text.innerHTML = "Good answer… you got taste 😌💖";
+    choices.innerHTML = `<button onclick="next('memory')">Continue</button>`;
+  }
+
+  else if(step === "late") {
+    text.innerHTML = "Hmm… I’ll let it slide 😤💕";
+    choices.innerHTML = `<button onclick="next('memory')">Continue</button>`;
+  }
+
+  else if(step === "memory") {
+    text.innerHTML = "Do you remember that one time we dated... and I got completely lost in your eyes? 👀❤️";
+    choices.innerHTML = `
+      <button onclick="next('yes_memory')">Yes 🥺</button>
+      <button onclick="next('no_memory')">Maybe 😅</button>
+    `;
+  }
+
+  else if(step === "yes_memory") {
+    text.innerHTML = "Yeah… I never recovered from that moment 😌❤️";
+    choices.innerHTML = `<button onclick="next('jealous')">Continue</button>`;
+  }
+
+  else if(step === "no_memory") {
+    text.innerHTML = "It's okay… I remember enough for both of us 💖";
+    choices.innerHTML = `<button onclick="next('jealous')">Continue</button>`;
+  }
+
+  else if(step === "jealous") {
+    text.innerHTML = "If another girl tried to steal me… what would you do? 😳";
+    choices.innerHTML = `
+      <button onclick="next('fight')">Fight her 😤</button>
+      <button onclick="next('wrong')">Let you go 😐</button>
+    `;
+  }
+
+  else if(step === "wrong") {
+    text.innerHTML = "🚨 WRONG ANSWER 🚨 try again Tinny Mitten 😌";
+    choices.innerHTML = `<button onclick="next('jealous')">Retry 💕</button>`;
+  }
+
+  else if(step === "fight") {
+    text.innerHTML = "That’s what I like to hear 😏❤️";
+    choices.innerHTML = `<button onclick="next('meaning')">Continue</button>`;
+  }
+
+  else if(step === "meaning") {
+    text.innerHTML = "What do I mean to you?";
+    choices.innerHTML = `
+      <button onclick="next('wrong2')">Just someone 😐</button>
+      <button onclick="next('safe')">My safe place ❤️</button>
+    `;
+  }
+
+  else if(step === "wrong2") {
+    text.innerHTML = "Nah… don’t play with me 😤 try again";
+    choices.innerHTML = `<button onclick="next('meaning')">Retry</button>`;
+  }
+
+  else if(step === "safe") {
+    text.innerHTML = "That means everything to me 💖";
+    choices.innerHTML = `<button onclick="next('obsessed')">Continue</button>`;
+  }
+
+  else if(step === "obsessed") {
+    text.innerHTML = "Be honest… who's more obsessed? 😏";
+    choices.innerHTML = `
+      <button onclick="next('you')">You 😌</button>
+      <button onclick="next('me')">Me 😅</button>
+    `;
+  }
+
+  else if(step === "you" || step === "me") {
+    text.innerHTML = "I won’t deny it… I am 😌💖";
+    choices.innerHTML = `<button onclick="next('future')">Continue</button>`;
+  }
+
+  else if(step === "future") {
+    text.innerHTML = "Can you imagine us in 5 years?";
+    choices.innerHTML = `
+      <button onclick="next('yes_future')">Yes ❤️</button>
+      <button onclick="next('yes_future')">Obviously yes 😌</button>
+    `;
+  }
+
+  else if(step === "yes_future") {
+    text.innerHTML = "Good… because I see it too 💕";
+    choices.innerHTML = `<button onclick="next('finalQ')">Continue</button>`;
+  }
+
+  else if(step === "finalQ") {
+    text.innerHTML = "Will you stay with me and keep playing this game forever? ❤️";
+    choices.innerHTML = `
+      <button onclick="next('final')">Yes 💖</button>
+      <button onclick="next('final')">Always 💍</button>
+    `;
+  }
+
+  else if(step === "final") {
+    text.innerHTML = "This game doesn’t end…<br>because I choose you every single day ❤️<br><br>You’re my favorite person, Tinny Mitten.";
+    choices.innerHTML = `
+      <button onclick="alert('I love you ❤️')">Click me 💕</button>
+    `;
+  }
+}
+
+/* floating hearts */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
